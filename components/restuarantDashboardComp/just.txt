@@ -1,0 +1,68 @@
+// app/dashboard/restaurant/page.tsx
+// "use client";
+
+// import { useRestaurantListings } from "@/hooks/useRestaurantListings";
+// import { useAuth } from "@/hooks/useAuth";
+
+
+// export default function RestaurantDashboard() {
+//   const user = useAuth(); // ✅ correct
+
+//   const { listings, loading } = useRestaurantListings(user?.uid || null);
+
+//   return (
+//     <div className="p-6">
+//       <h2 className="text-xl font-semibold mb-4">🍲 Live Food Listings</h2>
+
+//       {loading && <p>Loading listings...</p>}
+
+//       <div className="grid gap-4">
+//         {listings.length === 0 && !loading && (
+//           <p className="text-gray-500">No active listings yet.</p>
+//         )}
+
+//         {listings.map((listing) => (
+//           <div
+//             key={listing.id}
+//             className="border rounded-lg p-4 shadow bg-white"
+//           >
+//             <h3 className="text-lg font-bold capitalize">
+//               {listing.foodType}
+//             </h3>
+//             <p className="text-gray-600">
+//               Freshness: {listing.freshnessStatus}
+//             </p>
+//             <p className="text-gray-600">
+//               Quantity: {listing.quantity}
+//             </p>
+//             <p className="text-gray-600">
+//               Storage: {listing.storageCondition}
+//             </p>
+//             <p className="text-sm text-gray-400">
+//               Added: {listing.dateAdded?.toDate?.().toLocaleString?.() || listing.dateAdded}
+//             </p>
+//             <span
+//               className={`inline-block mt-2 px-3 py-1 text-sm rounded-full ${
+//                 listing.status === "available"
+//                   ? "bg-green-100 text-green-700"
+//                   : "bg-red-100 text-red-700"
+//               }`}
+//             >
+//               {listing.status}
+//             </span>
+//           </div>
+//         ))}
+//       </div>
+//     </div>
+//   );
+// }
+
+// import { db } from "@/lib/firebase"
+// import React, {useEffect, useState} from "react";
+// import { collection, getDoc, getDocs } from "firebase/firestore";
+
+// async function fetchDataFromFirestore() {
+//   const querySnapshot = await getDocs(collection(db, "listings"))
+
+//   const data = [];
+// }
